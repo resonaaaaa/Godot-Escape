@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c6b3x7xic8lxe"]
+
+[ext_resource type="Script" uid="uid://curbmxat1ogqw" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ype0wm4m2wg8" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dt8ca7akpgb2b" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bko6um8wwrvdh" path="res://dodge_the_creeps_2d_assets/true.png" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c0yn8tfifs04h" path="res://HUD.tscn" id="4_1bvp3"]
+
+[sub_resource type="Curve2D" id="Curve2D_lquwl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=1031341126]
+script = ExtResource("1_h2yge")
+mob_scene = ExtResource("2_1bvp3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1795080380]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_lquwl")
+
+[node name="Player" parent="." unique_id=1995521039 instance=ExtResource("1_ig7tw")]
+position = Vector2(240, 450)
+
+[node name="MobTimer" type="Timer" parent="." unique_id=472955472]
+wait_time = 0.5
+
+[node name="StartTimer" type="Timer" parent="." unique_id=2125075394]
+wait_time = 2.0
+one_shot = true
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1349145638]
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=2073404262]
+position = Vector2(240, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=2071393494]
+curve = SubResource("Curve2D_lquwl")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=592610473]
+
+[node name="HUD" parent="." unique_id=560040891 instance=ExtResource("4_1bvp3")]
+
+[connection signal="hit" from="Player" to="." method="game_over"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="game_start" from="HUD" to="." method="_on_hud_game_start"]
